@@ -1,0 +1,156 @@
+/* Il y a certainement des abus inutiles de '>' ceux ci evite les probleme si ajout de sous enfant ou de balise de même nom
+une simplification sera faite en fin de projet */
+html{
+    background-color: black;
+    color: white;
+}
+
+body{
+    margin: 0;
+}
+
+a {
+    color: white;
+    text-decoration: none;
+}
+
+header{
+    display: flex;
+    justify-content: center;
+}
+
+/* NAVIGATION PRINCIPALE */
+nav {
+    font-size: 25px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 15px;
+
+    position: fixed;
+
+    display: flex;
+    align-items: center;
+}
+
+
+#nav_gauche {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#nav_gauche > a > img {
+    height: 100px;
+    width: auto;
+}
+
+
+#nav_milieu ul{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    list-style-type: none;  
+    margin-left: 50px;
+}
+
+#nav_droite {
+    display: grid;
+    grid-template-rows: repeat(3,1fr);
+    margin-left: 50px;
+    margin-right: 20px;
+    justify-items: left;
+    font-size: 20px;
+}
+
+#nav_droite > a::before{ 
+    content: "▶";
+}
+
+
+#profil {
+    position: relative;
+    width: 100%;
+}
+
+#profil summary{
+    font-size: 20px;
+    list-style-type: none;
+    cursor: pointer;
+}
+
+#profil summary::before{
+    content: "▶";
+}
+#profil[open] summary::before {
+    content: "▼";
+}
+
+/*MENU DEROULANT PROFIL*/
+#profil ul {
+    background-color: rgba(0, 0, 0, 0.651);
+    border-top: 5px groove purple;
+    border-radius: 5px;
+    font-size: 18px;
+
+    position: absolute;
+    top: 100%;
+    margin-top: 10px;
+    right:0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* VIDEO DU JEU EN FOND*/
+#bloc_video video{
+    width: 100%;
+    height: 650px;
+    object-fit: cover;
+    display: block;
+}
+
+main{
+    margin-left: 5%;
+    margin-right: 5%;
+}
+
+.carte {
+    background-color: #1a1a1a;
+    border-radius: 10px;
+    padding: 10px 20px;
+    box-shadow: 8px 8px 15px rgba(128, 0, 128, 0.6);
+}
+
+/* TITRE PRINCIPAL */
+#intro_texte {
+    text-align: center;
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+
+#intro_texte > h1{
+    text-shadow: 3px 3px 0 purple;
+    margin-top: 0;
+}
+
+#modes h2,
+#modes h3{
+    text-shadow: 3px 3px 0 purple;
+}
+
+#modes h2{
+    text-align: center;
+    margin-top: 0;
+    
+}
+
+/* TEXTE MODES DE JEU */
+#modes ul {
+    display: flex;
+    justify-content: space-between;
+    padding: 0;
+    list-style: none;
+}
+
+#modes li{
+    width: 45%;
+}
