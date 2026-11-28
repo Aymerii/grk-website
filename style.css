@@ -42,7 +42,6 @@ nav {
     font-family: "Metal Mania", sans-serif;
     font-size: 35px;
     text-shadow: 3px 3px 0 purple;
-    padding-left: 5px;
 }
 
 .Logo:hover {
@@ -54,7 +53,6 @@ nav {
     align-items: center;
     gap: 20px;
     list-style-type: none;
-    margin-left: 10px;
 }
 
 #nav_droite{
@@ -64,6 +62,7 @@ nav {
     margin-right: 20px;
     justify-items: left;
     font-size: 15px;
+    gap: 10px;
 }
 
 #point {
