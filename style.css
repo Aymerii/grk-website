@@ -1,3 +1,4 @@
+/* CSS COMMUN A TOUTES LES PAGES : base, nav, footer, classes reutilisables*/
 /* Il y a certainement des abus inutiles de '>' ceux ci evite les probleme si ajout de sous enfant ou de balise de même nom
 une simplification sera faite en fin de projet */
 html{
@@ -8,6 +9,9 @@ html{
 
 body{
     margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 a {
@@ -15,12 +19,24 @@ a {
     text-decoration: none;
 }
 
+main{
+    margin-left: 5%;
+    margin-right: 5%;
+    flex: 1;
+}
+
+.carte {
+    background-color: #1a1a1a;
+    border-radius: 10px;
+    padding: 10px 20px;
+    box-shadow: 8px 8px 15px rgba(128, 0, 128, 0.6);
+}
+
 header{
     display: flex;
     justify-content: center;
 }
 
-/* NAVIGATION PRINCIPALE */
 nav {
     font-size: 20px;
     background-color: rgba(0, 0, 0, 0.5);
@@ -87,7 +103,6 @@ nav {
     content: "▼";
 }
 
-/*MENU DEROULANT PROFIL*/
 #profil ul {
     background-color: rgba(0, 0, 0, 0.5);
     border-top: 5px groove purple;
@@ -112,55 +127,6 @@ nav {
 
 #profil ul a:hover::before {
     visibility: visible;
-}
-/* VIDEO DU JEU EN FOND*/
-#bloc_video video{
-    width: 100%;
-    height: 650px;
-    object-fit: cover;
-    display: block;
-}
-
-main{
-    margin-left: 5%;
-    margin-right: 5%;
-}
-
-.carte {
-    background-color: #1a1a1a;
-    border-radius: 10px;
-    padding: 10px 20px;
-    box-shadow: 8px 8px 15px rgba(128, 0, 128, 0.6);
-}
-
-/* TITRE PRINCIPAL */
-#intro_texte {
-    text-align: center;
-    margin-bottom: 20px;
-    margin-top: 20px;
-}
-
-#intro_texte > h1{
-    text-shadow: 3px 3px 0 purple;
-    margin-top: 0;
-}
-
-#modes h2,
-#modes h3{
-    text-shadow: 3px 3px 0 purple;
-    margin: 0;
-}
-
-/* TEXTE MODES DE JEU */
-#modes ul {
-    display: flex;
-    justify-content: space-between;
-    padding: 0;
-    list-style: none;
-}
-
-#modes li{
-    width: 45%;
 }
 
 footer{
