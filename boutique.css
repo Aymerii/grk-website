@@ -1,0 +1,42 @@
+main{
+    margin-top: 100px;
+    margin-left: 10%;
+    margin-right: 10%;
+}
+
+
+#onglets{
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    padding: 0;
+}
+
+#onglets > li{
+    border: solid 2px purple;
+    padding: 5px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+#onglets li:first-child{
+    background-color: purple;
+}
+
+#entete_boutique{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+#solde p {
+    margin: 0;
+    font-size: 12px;
+    color: #aaa;
+}
+
+#solde p:last-child{
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+}
