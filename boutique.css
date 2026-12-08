@@ -40,3 +40,72 @@ main{
     font-weight: bold;
     color: white;
 }
+
+#grille_articles{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.article{
+    background-color: #1a1a1a;
+    border-radius: 10px;
+    box-shadow: 7px 7px 15px rgba(128, 0, 128, 0.6);
+}
+
+.article img{
+    display: block;
+    width: 100%;
+    height: 160px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom: 2px solid purple;
+    object-fit: cover;
+}
+
+.article_texte{
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.categorie{
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #c77dff;
+}
+
+.article h3{
+    font-size: 18px;
+    margin: 0;
+}
+
+.description{
+    font-size: 14px;
+    color: #bbb;
+    margin: 0;
+}
+
+.prix_stock{
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.stock{
+    font-size: 13px;
+    color: #9be39b;
+}
+
+.article button{
+    margin-top: 10px;
+    width: 100%;
+    background-color: purple;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font: inherit;
+    padding: 10px;
+}
