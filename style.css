@@ -39,7 +39,7 @@ header{
 
 nav {
     font-size: 20px;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: #1a1a1a;
     border-radius: 15px;
     position: fixed;
     display: flex;
