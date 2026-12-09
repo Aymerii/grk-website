@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <title>Grk - Mon compte</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Metal+Mania&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="compte.css">
+    </head>
+    <body>
+        <header>
+            <nav>
+                <div id="nav_milieu">
+                    <ul>
+                        <li><a href="./bestiaire.html">Bestiaire</a></li>
+                        <li><a href="index.html" class="Logo">Grk - rétro FPS</a></li>
+                        <li><a href="./boutique.html">Boutique</a></li>
+                    </ul>
+                </div>
+                <div id="nav_droite">
+                    <a href="/forum"><span id="point">● </span>Tchat Live</a>
+                    <details id="profil">
+                        <summary> Profil</summary>
+                            <ul>
+                                <li><a href="./compte.html">Mon compte</a></li>
+                                <li><a href="./connexion.html">Connexion</a></li>
+                                <li><a href="/deconnexion">Déconnexion</a></li>
+                            </ul>
+                    </details>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <h1>Mon compte</h1>
+            <section class="carte">
+                <p>Pseudo : Aymeri</p>
+                <p>E-mail : a.aymeri@outlook.fr</p>
+                <p>Solde : 50,00 &euro;</p>
+            </section>
+            <section class="carte">
+                <h2>Changer le mot de passe</h2>
+                <form method="post">
+                    <label for="ancien_mdp">Ancien mot de passe</label>
+                    <input type="password" id="ancien_mdp" name="ancien_mdp" required>
+                    <label for="nouveau_mdp">Nouveau mot de passe</label>
+                    <input type="password" id="nouveau_mdp" name="nouveau_mdp" required>
+                    <button>Valider</button>
+                </form>
+            </section>
+            <section class="carte">
+                <h2>Créditer un compte</h2>
+                <form method="post">
+                    <label for="pseudo">Pseudo du joueur</label>
+                    <input type="text" id="pseudo" name="pseudo" required>
+                    <label for="montant">Montant en &euro;</label>
+                    <input type="number" id="montant" name="montant" min="1" step="0.01" required>
+                    <button>Créditer</button>
+                </form>
+            </section>
+        </main>
+
+        <footer>
+            <div id="footer_gauche">
+                <a href="https://github.com/Aymerii" target="_blank">
+                    <img src="./images/icone_github.svg" alt="GitHub" class="icone">
+                </a>
+            </div>
+            <div id="footer_milieu">
+                <a href="index.html" class="Logo">Grk - rétro FPS </a>
+            </div>
+            <div id="footer_droite">
+                <a href="mailto:a.aymeri@outlook.fr" class="support">Un problème ? Contactez le support</a>
+                <p class="mentions">© 2026 Grk — projet étudiant, L2 informatique, Université Paris 8</p>
+            </div>
+        </footer>
+    </body>
+</html>
