@@ -60,7 +60,7 @@ nav {
     text-shadow: 3px 3px 0 purple;
 }
 
-.Logo:hover {
+.Logo:hover{
     text-shadow: 3px 3px 0 purple, 0 0 5px purple, 0 0 10px purple, 0 0 20px purple;
 }
 
@@ -84,6 +84,13 @@ nav {
 #point {
     color: red;
     font-size: 23px;
+    animation: clignote 2s infinite;
+}
+
+@keyframes clignote{
+    0% {opacity: 1;}
+    50% {opacity: 0;}
+    100% {opacity: 1;}
 }
 
 #profil {
@@ -164,7 +171,7 @@ footer{
     text-decoration: underline;
 }
 
-.mentions {
+.mentions{
     font-size: 12px;
     color: gray;
     margin: 0;
