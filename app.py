@@ -103,5 +103,30 @@ def deconnexion():
     resp.delete_cookie("session")
     return resp
 
+@app.route("/mot_de_passe", methods=["POST"])
+def mot_de_passe():
+    joueur = joueur_connecte()
+    if joueur == []:
+        return flask.redirect("/connexion")
+    fond =joueur[0][2]/100
+
+    code = flask.request.cookies.get("session")
+    ancien = flask.request.form["ancien_mdp"]
+    ancien = hashlib.sha256(ancien.encode()).hexdigest()
+    nouveau = flask.request.form["nouveau_mdp"]
+    nouveau = hashlib.sha256(nouveau.encode()).hexdigest()
+    con = sqlite3.connect("grk.sqlite3")
+    cur= con.cursor()
+    cur.execute("""SELECT "id" FROM "utilisateurs" WHERE "cookie"=? AND "mot_de_passe"=?;""",(code,ancien))
+    compte = cur.fetchall()
+    if compte == []:
+        con.close()
+        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond, message_chg_mdp="Ancien mot de passe incorrect")
+    else:
+        cur.execute("""UPDATE"utilisateurs" SET"mot_de_passe"=? WHERE "id"= ?;""",(nouveau,compte[0][0]))
+        con.commit()
+        con.close()
+        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond, message_chg_mdp="Mot de passe changé")
+
 if __name__ == "__main__":
     app.run(debug=True)

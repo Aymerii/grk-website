@@ -46,7 +46,8 @@
             </section>
             <section class="carte">
                 <h2>Changer le mot de passe</h2>
-                <form method="post">
+                <p class="message_info">{{ message_chg_mdp }}</p>
+                <form method="post" action="/mot_de_passe">
                     <label for="ancien_mdp">Ancien mot de passe</label>
                     <input type="password" id="ancien_mdp" name="ancien_mdp" required>
                     <label for="nouveau_mdp">Nouveau mot de passe</label>
