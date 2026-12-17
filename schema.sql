@@ -4,7 +4,8 @@ CREATE TABLE "utilisateurs" (
     "email" TEXT NOT NULL UNIQUE,
     "mot_de_passe" TEXT NOT NULL,
     "solde" INTEGER DEFAULT 0,
-    "admin" INTEGER DEFAULT 0
+    "admin" INTEGER DEFAULT 0,
+    "cookie" TEXT UNIQUE
 );
 
 CREATE TABLE "articles" (
