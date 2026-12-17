@@ -25,9 +25,12 @@
                     <details id="profil">
                         <summary> Profil</summary>
                             <ul>
+                            {% if request.cookies.get("session") %}
                                 <li><a href="/compte">Mon compte</a></li>
-                                <li><a href="/connexion">Connexion</a></li>
                                 <li><a href="/deconnexion">Déconnexion</a></li>
+                            {% else %}
+                                <li><a href="/connexion">Connexion</a></li>
+                            {% endif %}
                             </ul>
                     </details>
                 </div>
@@ -39,7 +42,8 @@
             <div id="bloc_comptes">
                 <section class="carte">
                     <h2>Connexion</h2>
-                    <form method="post">
+                    <p class="message_info">{{ message_connexion }}</p>
+                    <form method="post" action="/connexion">
                         <label for="connexion_pseudo">Pseudo</label>
                         <input type="text" id="connexion_pseudo" name="pseudo" required>
                         <label for="connexion_mdp">Mot de passe</label>
@@ -49,6 +53,7 @@
                 </section>
                 <section class="carte">
                     <h2>Inscription</h2>
+                    <p class="message_info">{{ message_inscription }}</p>
                     <form method="post" action="/inscription">
                         <label for="inscription_pseudo">Pseudo</label>
                         <input type="text" id="inscription_pseudo" name="pseudo" required>

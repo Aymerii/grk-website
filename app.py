@@ -5,6 +5,15 @@ import secrets
 
 app = flask.Flask(__name__)
 
+def joueur_connecte():
+    code = flask.request.cookies.get("session")
+    con= sqlite3.connect("grk.sqlite3")
+    cur= con.cursor()
+    cur.execute("""SELECT "pseudo","email","solde" FROM "utilisateurs" WHERE "cookie"=?;""",(code,))
+    joueur = cur.fetchall()
+    con.close()
+    return joueur
+
 @app.route("/")
 def accueil():
     return flask.render_template("index.html")
@@ -23,12 +32,22 @@ def tchat():
 
 @app.route("/compte")
 def compte():
-    return flask.render_template("compte.html")
+    joueur = joueur_connecte()
+    if joueur == []:
+        return flask.redirect("/connexion")
+    else:
+        fond =joueur[0][2]/100
+        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond)
 
 @app.route("/connexion", methods=["GET","POST"])
 def connexion():
     if flask.request.method == "GET":
-        return flask.render_template("connexion.html")
+        joueur = joueur_connecte()
+        if joueur != []:
+            return flask.redirect("/compte")
+        else:
+            return flask.render_template("connexion.html")
+
     if flask.request.method == "POST":
         pseudo = flask.request.form["pseudo"]
         mdp = flask.request.form["mdp"]
@@ -39,15 +58,15 @@ def connexion():
         compte = cur.fetchall()
 
         if compte == []:
-            return "pseudo ou mot de passe incorrect"
             con.close()
+            return flask.render_template("connexion.html", message_connexion="Pseudo ou mot de passe incorrect")
         else:
             id_utilisateur = compte[0][0]
             code =secrets.token_hex(16)
             cur.execute("""UPDATE"utilisateurs" SET"cookie"=? WHERE "id"= ?;""",(code,id_utilisateur))
             con.commit()
             con.close()
-            resp= flask.make_response("connecté",200)
+            resp= flask.redirect("/compte")
             resp.set_cookie("session",code,max_age= 86400)
             return resp
 
@@ -65,12 +84,24 @@ def inscription():
     deja =cur.fetchall()
     if deja != []:
         con.close()
-        return "pseudo ou e-mail déjà utilisé"
+        return flask.render_template("connexion.html", message_inscription="Pseudo ou e-mail déjà utilisé")
     else:
         cur.execute("""INSERT INTO "utilisateurs"("pseudo","email","mot_de_passe") VALUES (?,?,?);""",(pseudo,email,mdp))
+        con.commit()
+        con.close()
+        return flask.render_template("connexion.html", message_inscription="Compte crée, tu peux maintenant te connecter")
+
+@app.route("/deconnexion", methods=["GET"])
+def deconnexion():
+    code = flask.request.cookies.get("session")
+    con= sqlite3.connect("grk.sqlite3")
+    cur= con.cursor()
+    cur.execute("""UPDATE"utilisateurs" SET"cookie"=NULL WHERE "cookie"=?;""",(code,))
     con.commit()
     con.close()
-    return "compte crée"
+    resp = flask.redirect("/connexion")
+    resp.delete_cookie("session")
+    return resp
 
 if __name__ == "__main__":
     app.run(debug=True)

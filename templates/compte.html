@@ -25,9 +25,12 @@
                     <details id="profil">
                         <summary> Profil</summary>
                             <ul>
+                            {% if request.cookies.get("session") %}
                                 <li><a href="/compte">Mon compte</a></li>
-                                <li><a href="/connexion">Connexion</a></li>
                                 <li><a href="/deconnexion">Déconnexion</a></li>
+                            {% else %}
+                                <li><a href="/connexion">Connexion</a></li>
+                            {% endif %}
                             </ul>
                     </details>
                 </div>
@@ -37,9 +40,9 @@
         <main>
             <h1>Mon compte</h1>
             <section class="carte">
-                <p>Pseudo : Aymeri</p>
-                <p>E-mail : a.aymeri@outlook.fr</p>
-                <p>Solde : 50,00 &euro;</p>
+                <p>Pseudo : {{ pseudo }}</p>
+                <p>E-mail : {{ email }}</p>
+                <p>Solde : {{ solde }}&euro;</p>
             </section>
             <section class="carte">
                 <h2>Changer le mot de passe</h2>
