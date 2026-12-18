@@ -3,6 +3,8 @@ CREATE TABLE "utilisateurs" (
     "pseudo" TEXT NOT NULL UNIQUE,
     "email" TEXT NOT NULL UNIQUE,
     "mot_de_passe" TEXT NOT NULL,
+    "question" TEXT NOT NULL,
+    "reponse" TEXT NOT NULL,
     "solde" INTEGER DEFAULT 0,
     "admin" INTEGER DEFAULT 0,
     "cookie" TEXT UNIQUE

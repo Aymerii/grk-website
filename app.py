@@ -77,6 +77,9 @@ def inscription():
     email = flask.request.form["email"]
     mdp = flask.request.form["mdp"]
     mdp = hashlib.sha256(mdp.encode()).hexdigest()
+    question = flask.request.form["question"]
+    reponse= flask.request.form["reponse"]
+    reponse = hashlib.sha256(reponse.encode()).hexdigest()
 
     con= sqlite3.connect("grk.sqlite3")
     cur= con.cursor()
@@ -86,7 +89,7 @@ def inscription():
         con.close()
         return flask.render_template("connexion.html", message_inscription="Pseudo ou e-mail déjà utilisé")
     else:
-        cur.execute("""INSERT INTO "utilisateurs"("pseudo","email","mot_de_passe") VALUES (?,?,?);""",(pseudo,email,mdp))
+        cur.execute("""INSERT INTO "utilisateurs"("pseudo","email","mot_de_passe","question","reponse") VALUES (?,?,?,?,?);""",(pseudo,email,mdp,question,reponse))
         con.commit()
         con.close()
         return flask.render_template("connexion.html", message_inscription="Compte crée, tu peux maintenant te connecter")
@@ -127,6 +130,31 @@ def mot_de_passe():
         con.commit()
         con.close()
         return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond, message_chg_mdp="Mot de passe changé")
+
+@app.route("/oubli", methods=["GET","POST"])
+def oubli():
+    if flask.request.method == "GET":
+            return flask.render_template("oubli.html")
+    if flask.request.method == "POST":
+            pseudo = flask.request.form["pseudo"]
+            question = flask.request.form["question"]
+            reponse = flask.request.form["reponse"]
+            reponse = hashlib.sha256(reponse.encode()).hexdigest()
+            nouveau_mdp = flask.request.form["nouveau_mdp"]
+            nouveau_mdp = hashlib.sha256(nouveau_mdp.encode()).hexdigest()
+
+            con = sqlite3.connect("grk.sqlite3")
+            cur= con.cursor()
+            cur.execute("""SELECT "id" FROM "utilisateurs" WHERE "pseudo"=? AND "question"=? AND "reponse"=?;""",(pseudo,question,reponse))
+            compte = cur.fetchall()
+            if compte == []:
+                con.close()
+                return flask.render_template("oubli.html", message_oubli="Pseudo, question ou réponse incorrect")
+            else:
+                cur.execute("""UPDATE"utilisateurs" SET"mot_de_passe"=? WHERE "id"= ?;""",(nouveau_mdp,compte[0][0]))
+                con.commit()
+                con.close()
+                return flask.render_template("connexion.html", message_connexion="Mot de passe changé, tu peux te connecter")
 
 if __name__ == "__main__":
     app.run(debug=True)
