@@ -55,9 +55,11 @@
                     <button>Valider</button>
                 </form>
             </section>
+            {% if admin == 1 %}
             <section class="carte">
                 <h2>Créditer un compte</h2>
-                <form method="post">
+                <p class="message_info">{{ message_credit }}</p>
+                <form method="post" action="/crediter">
                     <label for="pseudo">Pseudo du joueur</label>
                     <input type="text" id="pseudo" name="pseudo" required>
                     <label for="montant">Montant en &euro;</label>
@@ -65,6 +67,7 @@
                     <button>Créditer</button>
                 </form>
             </section>
+            {% endif %}
         </main>
 
         <footer>

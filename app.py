@@ -9,7 +9,7 @@ def joueur_connecte():
     code = flask.request.cookies.get("session")
     con= sqlite3.connect("grk.sqlite3")
     cur= con.cursor()
-    cur.execute("""SELECT "pseudo","email","solde" FROM "utilisateurs" WHERE "cookie"=?;""",(code,))
+    cur.execute("""SELECT "pseudo","email","solde","admin" FROM "utilisateurs" WHERE "cookie"=?;""",(code,))
     joueur = cur.fetchall()
     con.close()
     return joueur
@@ -37,7 +37,7 @@ def compte():
         return flask.redirect("/connexion")
     else:
         fond =joueur[0][2]/100
-        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond)
+        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond ,admin=joueur[0][3])
 
 @app.route("/connexion", methods=["GET","POST"])
 def connexion():
@@ -124,12 +124,12 @@ def mot_de_passe():
     compte = cur.fetchall()
     if compte == []:
         con.close()
-        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond, message_chg_mdp="Ancien mot de passe incorrect")
+        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3], message_chg_mdp="Ancien mot de passe incorrect")
     else:
         cur.execute("""UPDATE"utilisateurs" SET"mot_de_passe"=? WHERE "id"= ?;""",(nouveau,compte[0][0]))
         con.commit()
         con.close()
-        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond, message_chg_mdp="Mot de passe changé")
+        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,message_chg_mdp="Mot de passe changé")
 
 @app.route("/oubli", methods=["GET","POST"])
 def oubli():
@@ -155,6 +155,32 @@ def oubli():
                 con.commit()
                 con.close()
                 return flask.render_template("connexion.html", message_connexion="Mot de passe changé, tu peux te connecter")
+
+@app.route("/crediter",methods=["POST"])
+def crediter():
+    joueur = joueur_connecte()
+    if joueur == []:
+        return flask.redirect("/connexion")
+    if joueur[0][3] != 1:
+        return flask.redirect("/compte")
+    fond =joueur[0][2]/100
+    pseudo = flask.request.form["pseudo"]
+    montant = flask.request.form["montant"]
+    montant =round(float(montant)*100)
+    con = sqlite3.connect("grk.sqlite3")
+    cur= con.cursor()
+    cur.execute("""SELECT "id" FROM "utilisateurs" WHERE "pseudo"=?;""",(pseudo,))
+    compte = cur.fetchall()
+    if compte == []:
+        con.close()
+        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,message_credit="Joueur introuvable")
+    else:
+        cur.execute("""UPDATE"utilisateurs" SET"solde"="solde"+? WHERE "id"= ?;""",(montant,compte[0][0]))
+        con.commit()
+        con.close()
+        joueur = joueur_connecte()
+        fond =joueur[0][2]/100
+        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,message_credit="Compte crédité")
 
 if __name__ == "__main__":
     app.run(debug=True)
