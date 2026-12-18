@@ -42,7 +42,9 @@
             <div id="bloc_comptes">
                 <section class="carte">
                     <h2>Connexion</h2>
-                    <p class="message_info">{{ message_connexion }}</p>
+                    {% if message_connexion %}
+                    <p class="{{ couleur }}">{{ message_connexion }}</p>
+                    {% endif %}
                     <form method="post" action="/connexion">
                         <label for="connexion_pseudo">Pseudo</label>
                         <input type="text" id="connexion_pseudo" name="pseudo" required>
@@ -54,7 +56,9 @@
                 </section>
                 <section class="carte">
                     <h2>Inscription</h2>
-                    <p class="message_info">{{ message_inscription }}</p>
+                    {% if message_inscription %}
+                    <p class="{{ couleur }}">{{ message_inscription }}</p>
+                    {% endif %}
                     <form method="post" action="/inscription">
                         <label for="inscription_pseudo">Pseudo</label>
                         <input type="text" id="inscription_pseudo" name="pseudo" required>

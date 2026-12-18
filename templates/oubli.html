@@ -42,7 +42,9 @@
             <div id="bloc_comptes">
                 <section class="carte">
                     <h2>Nouveau mot de passe</h2>
-                    <p class="message_info">{{ message_oubli }}</p>
+                    {% if message_oubli %}
+                    <p class="{{ couleur }}">{{ message_oubli }}</p>
+                    {% endif %}
                     <form method="post" action="/oubli">
                         <label for="oubli_pseudo">Pseudo</label>
                         <input type="text" id="oubli_pseudo" name="pseudo" required>

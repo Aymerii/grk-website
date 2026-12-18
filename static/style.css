@@ -208,3 +208,22 @@ button{
     margin-top: 10px;
     border-radius: 6px;
 }
+
+.rouge{
+    background-color: #8b1a1a;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.vert{
+    background-color: #1f7a1f;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.stock_epuise{
+    font-size: 13px;
+    color: #e06666;
+}

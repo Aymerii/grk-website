@@ -33,16 +33,20 @@ def bestiaire():
 @app.route("/boutique")
 def boutique():
     joueur = joueur_connecte()
+    categorie = flask.request.args.get("categorie")
     con= sqlite3.connect("grk.sqlite3")
     cur= con.cursor()
-    cur.execute("""SELECT "id","nom","categorie","description","prix","stock","image" FROM "articles";""")
+    if categorie == None:
+        cur.execute("""SELECT "id","nom","categorie","description","prix","stock","image" FROM "articles";""")
+    else:
+        cur.execute("""SELECT "id","nom","categorie","description","prix","stock","image" FROM "articles" WHERE "categorie"=?;""",(categorie,))
     articles = cur.fetchall()
     con.close()
     if joueur == []:
-        return flask.render_template("boutique.html",liste_articles=articles)
+        return flask.render_template("boutique.html",liste_articles=articles, categorie=categorie)
     else:
         fond =joueur[0][2]/100
-        return flask.render_template("boutique.html", liste_articles=articles, solde = fond)
+        return flask.render_template("boutique.html", liste_articles=articles, solde = fond, categorie=categorie)
 
 @app.route("/tchat")
 def tchat():
@@ -77,7 +81,7 @@ def connexion():
 
         if compte == []:
             con.close()
-            return flask.render_template("connexion.html", message_connexion="Pseudo ou mot de passe incorrect")
+            return flask.render_template("connexion.html", message_connexion="Pseudo ou mot de passe incorrect", couleur="rouge")
         else:
             id_utilisateur = compte[0][0]
             code =secrets.token_hex(16)
@@ -105,12 +109,12 @@ def inscription():
     deja =cur.fetchall()
     if deja != []:
         con.close()
-        return flask.render_template("connexion.html", message_inscription="Pseudo ou e-mail déjà utilisé")
+        return flask.render_template("connexion.html", message_inscription="Pseudo ou e-mail déjà utilisé", couleur="rouge")
     else:
         cur.execute("""INSERT INTO "utilisateurs"("pseudo","email","mot_de_passe","question","reponse") VALUES (?,?,?,?,?);""",(pseudo,email,mdp,question,reponse))
         con.commit()
         con.close()
-        return flask.render_template("connexion.html", message_inscription="Compte crée, tu peux maintenant te connecter")
+        return flask.render_template("connexion.html", message_inscription="Compte crée, tu peux maintenant te connecter", couleur="vert")
 
 @app.route("/deconnexion", methods=["GET"])
 def deconnexion():
@@ -142,12 +146,12 @@ def mot_de_passe():
     compte = cur.fetchall()
     if compte == []:
         con.close()
-        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3],achats=achats_joueur(joueur[0][4]), message_chg_mdp="Ancien mot de passe incorrect")
+        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3],achats=achats_joueur(joueur[0][4]), message_chg_mdp="Ancien mot de passe incorrect", couleur="rouge")
     else:
         cur.execute("""UPDATE"utilisateurs" SET"mot_de_passe"=? WHERE "id"= ?;""",(nouveau,compte[0][0]))
         con.commit()
         con.close()
-        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,achats=achats_joueur(joueur[0][4]),message_chg_mdp="Mot de passe changé")
+        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,achats=achats_joueur(joueur[0][4]),message_chg_mdp="Mot de passe changé", couleur="vert")
 
 @app.route("/oubli", methods=["GET","POST"])
 def oubli():
@@ -167,12 +171,12 @@ def oubli():
             compte = cur.fetchall()
             if compte == []:
                 con.close()
-                return flask.render_template("oubli.html", message_oubli="Pseudo, question ou réponse incorrect")
+                return flask.render_template("oubli.html", message_oubli="Pseudo, question ou réponse incorrect", couleur="rouge")
             else:
                 cur.execute("""UPDATE"utilisateurs" SET"mot_de_passe"=? WHERE "id"= ?;""",(nouveau_mdp,compte[0][0]))
                 con.commit()
                 con.close()
-                return flask.render_template("connexion.html", message_connexion="Mot de passe changé, tu peux te connecter")
+                return flask.render_template("connexion.html", message_connexion="Mot de passe changé, tu peux te connecter", couleur="vert")
 
 @app.route("/crediter",methods=["POST"])
 def crediter():
@@ -191,14 +195,14 @@ def crediter():
     compte = cur.fetchall()
     if compte == []:
         con.close()
-        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,achats=achats_joueur(joueur[0][4]),message_credit="Joueur introuvable")
+        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,achats=achats_joueur(joueur[0][4]),message_credit="Joueur introuvable", couleur="rouge")
     else:
         cur.execute("""UPDATE"utilisateurs" SET"solde"="solde"+? WHERE "id"= ?;""",(montant,compte[0][0]))
         con.commit()
         con.close()
         joueur = joueur_connecte()
         fond =joueur[0][2]/100
-        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,achats=achats_joueur(joueur[0][4]),message_credit="Compte crédité")
+        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,achats=achats_joueur(joueur[0][4]),message_credit="Compte crédité", couleur="vert")
 
 @app.route("/acheter",methods=["POST"])
 def acheter():
@@ -217,21 +221,25 @@ def acheter():
     stock = article[0][1]
     solde = joueur[0][2]
     if stock < 1:
-        message = "Plus de stock"
+            message = "Plus de stock"
+            couleur = "rouge"
     elif solde < prix:
-        message = "Solde insuffisant"
+            message = "Solde insuffisant"
+            couleur = "rouge"
     else:
         cur.execute("""UPDATE"utilisateurs" SET"solde"="solde"-? WHERE "id"= ?;""",(prix,joueur[0][4]))
         cur.execute("""UPDATE"articles" SET"stock"="stock"-1 WHERE "id"= ?;""",(id_article,))
         cur.execute("""INSERT INTO "achats"("id_utilisateur","id_articles","date") VALUES (?,?,datetime('now','localtime'));""",(joueur[0][4],id_article))
         con.commit()
         message = "Achat effectué"
+        couleur = "vert"
+
     cur.execute("""SELECT "id","nom","categorie","description","prix","stock","image" FROM "articles";""")
     articles = cur.fetchall()
     con.close()
     joueur = joueur_connecte()
     fond =joueur[0][2]/100
-    return flask.render_template("boutique.html", liste_articles=articles, solde = fond, message_achat=message)
+    return flask.render_template("boutique.html", liste_articles=articles, solde = fond, message_achat=message, categorie=None, couleur=couleur)
 
 if __name__ == "__main__":
     app.run(debug=True)

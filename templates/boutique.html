@@ -57,12 +57,14 @@
             </div>
 
             <ul id="onglets">
-                <li>Tout</li>
-                <li>Skins</li>
-                <li>Goodies</li>
-                <li>DLC</li>
+                <li {% if categorie == None %}class="actif"{% endif %}><a href="/boutique">Tout</a></li>
+                <li {% if categorie == "Skin" %}class="actif"{% endif %}><a href="/boutique?categorie=Skin">Skins</a></li>
+                <li {% if categorie == "Goodies" %}class="actif"{% endif %}><a href="/boutique?categorie=Goodies">Goodies</a></li>
+                <li {% if categorie == "DLC" %}class="actif"{% endif %}><a href="/boutique?categorie=DLC">DLC</a></li>
             </ul>
-            <p class="message_info">{{ message_achat }}</p>
+            {% if message_achat %}
+            <p class="{{ couleur }}">{{ message_achat }}</p>
+            {% endif %}
 
             <section id="grille_articles">
                 {% for article in liste_articles %}
@@ -74,7 +76,11 @@
                         <p class="description">{{ article[3] }}</p>
                         <div class="prix_stock">
                             <strong>{{ article[4]/100 }} &euro;</strong>
+                            {% if article[5] < 1 %}
+                            <span class="stock_epuise">Rupture de stock</span>
+                            {% else %}
                             <span class="stock">stock : {{ article[5] }}</span>
+                            {% endif %}
                         </div>
                         <form method="post" action="/acheter">
                             <input type="hidden" name="id_article" value="{{ article[0] }}">

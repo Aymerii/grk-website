@@ -57,7 +57,9 @@
             </section>
             <section class="carte">
                 <h2>Changer le mot de passe</h2>
-                <p class="message_info">{{ message_chg_mdp }}</p>
+                {% if message_chg_mdp %}
+                <p class="{{ couleur }}">{{ message_chg_mdp }}</p>
+                {% endif %}
                 <form method="post" action="/mot_de_passe">
                     <label for="ancien_mdp">Ancien mot de passe</label>
                     <input type="password" id="ancien_mdp" name="ancien_mdp" required>
@@ -69,7 +71,9 @@
             {% if admin == 1 %}
             <section class="carte">
                 <h2>Créditer un compte</h2>
-                <p class="message_info">{{ message_credit }}</p>
+                {% if message_credit %}
+                <p class="{{ couleur }}">{{ message_credit }}</p>
+                {% endif %}
                 <form method="post" action="/crediter">
                     <label for="pseudo">Pseudo du joueur</label>
                     <input type="text" id="pseudo" name="pseudo" required>

@@ -19,7 +19,7 @@ main{
     cursor: pointer;
 }
 
-#onglets li:first-child{
+#onglets .actif{
     background-color: purple;
 }
 
