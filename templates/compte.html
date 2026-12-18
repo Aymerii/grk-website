@@ -45,6 +45,17 @@
                 <p>Solde : {{ solde }}&euro;</p>
             </section>
             <section class="carte">
+                <h2>Mes achats</h2>
+                {% if achats == [] %}
+                <p>Aucun achat pour l'instant</p>
+                {% endif %}
+                <ul>
+                    {% for achat in achats %}
+                    <li>{{ achat[0] }} : {{ achat[1] }} ({{ achat[2]/100 }} &euro;)</li>
+                    {% endfor %}
+                </ul>
+            </section>
+            <section class="carte">
                 <h2>Changer le mot de passe</h2>
                 <p class="message_info">{{ message_chg_mdp }}</p>
                 <form method="post" action="/mot_de_passe">

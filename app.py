@@ -9,10 +9,18 @@ def joueur_connecte():
     code = flask.request.cookies.get("session")
     con= sqlite3.connect("grk.sqlite3")
     cur= con.cursor()
-    cur.execute("""SELECT "pseudo","email","solde","admin" FROM "utilisateurs" WHERE "cookie"=?;""",(code,))
+    cur.execute("""SELECT "pseudo","email","solde","admin","id" FROM "utilisateurs" WHERE "cookie"=?;""",(code,))
     joueur = cur.fetchall()
     con.close()
     return joueur
+
+def achats_joueur(id_joueur):
+    con= sqlite3.connect("grk.sqlite3")
+    cur= con.cursor()
+    cur.execute("""SELECT "achats"."date","articles"."nom","articles"."prix" FROM "achats","articles" WHERE "achats"."id_articles"="articles"."id" AND "achats"."id_utilisateur"=? ORDER BY "achats"."id" DESC;""",(id_joueur,))
+    achats = cur.fetchall()
+    con.close()
+    return achats
 
 @app.route("/")
 def accueil():
@@ -24,7 +32,17 @@ def bestiaire():
 
 @app.route("/boutique")
 def boutique():
-    return flask.render_template("boutique.html")
+    joueur = joueur_connecte()
+    con= sqlite3.connect("grk.sqlite3")
+    cur= con.cursor()
+    cur.execute("""SELECT "id","nom","categorie","description","prix","stock","image" FROM "articles";""")
+    articles = cur.fetchall()
+    con.close()
+    if joueur == []:
+        return flask.render_template("boutique.html",liste_articles=articles)
+    else:
+        fond =joueur[0][2]/100
+        return flask.render_template("boutique.html", liste_articles=articles, solde = fond)
 
 @app.route("/tchat")
 def tchat():
@@ -37,7 +55,7 @@ def compte():
         return flask.redirect("/connexion")
     else:
         fond =joueur[0][2]/100
-        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond ,admin=joueur[0][3])
+        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond ,admin=joueur[0][3],achats=achats_joueur(joueur[0][4]))
 
 @app.route("/connexion", methods=["GET","POST"])
 def connexion():
@@ -124,12 +142,12 @@ def mot_de_passe():
     compte = cur.fetchall()
     if compte == []:
         con.close()
-        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3], message_chg_mdp="Ancien mot de passe incorrect")
+        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3],achats=achats_joueur(joueur[0][4]), message_chg_mdp="Ancien mot de passe incorrect")
     else:
         cur.execute("""UPDATE"utilisateurs" SET"mot_de_passe"=? WHERE "id"= ?;""",(nouveau,compte[0][0]))
         con.commit()
         con.close()
-        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,message_chg_mdp="Mot de passe changé")
+        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,achats=achats_joueur(joueur[0][4]),message_chg_mdp="Mot de passe changé")
 
 @app.route("/oubli", methods=["GET","POST"])
 def oubli():
@@ -173,14 +191,47 @@ def crediter():
     compte = cur.fetchall()
     if compte == []:
         con.close()
-        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,message_credit="Joueur introuvable")
+        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,achats=achats_joueur(joueur[0][4]),message_credit="Joueur introuvable")
     else:
         cur.execute("""UPDATE"utilisateurs" SET"solde"="solde"+? WHERE "id"= ?;""",(montant,compte[0][0]))
         con.commit()
         con.close()
         joueur = joueur_connecte()
         fond =joueur[0][2]/100
-        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,message_credit="Compte crédité")
+        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,achats=achats_joueur(joueur[0][4]),message_credit="Compte crédité")
+
+@app.route("/acheter",methods=["POST"])
+def acheter():
+    joueur = joueur_connecte()
+    if joueur == []:
+        return flask.redirect("/connexion")
+    id_article = flask.request.form["id_article"]
+    con= sqlite3.connect("grk.sqlite3")
+    cur= con.cursor()
+    cur.execute("""SELECT "prix","stock" FROM "articles" WHERE "id"=?;""",(id_article,))
+    article = cur.fetchall()
+    if article == []:
+        con.close()
+        return flask.redirect("/boutique")
+    prix = article[0][0]
+    stock = article[0][1]
+    solde = joueur[0][2]
+    if stock < 1:
+        message = "Plus de stock"
+    elif solde < prix:
+        message = "Solde insuffisant"
+    else:
+        cur.execute("""UPDATE"utilisateurs" SET"solde"="solde"-? WHERE "id"= ?;""",(prix,joueur[0][4]))
+        cur.execute("""UPDATE"articles" SET"stock"="stock"-1 WHERE "id"= ?;""",(id_article,))
+        cur.execute("""INSERT INTO "achats"("id_utilisateur","id_articles","date") VALUES (?,?,datetime('now','localtime'));""",(joueur[0][4],id_article))
+        con.commit()
+        message = "Achat effectué"
+    cur.execute("""SELECT "id","nom","categorie","description","prix","stock","image" FROM "articles";""")
+    articles = cur.fetchall()
+    con.close()
+    joueur = joueur_connecte()
+    fond =joueur[0][2]/100
+    return flask.render_template("boutique.html", liste_articles=articles, solde = fond, message_achat=message)
 
 if __name__ == "__main__":
     app.run(debug=True)
