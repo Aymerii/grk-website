@@ -266,5 +266,32 @@ def ajouter_article():
     con.close()
     return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,achats=achats_joueur(joueur[0][4]),message_article="Article ajouté", couleur="vert")
 
+
+@app.route("/modifier_stock",methods=["POST"])
+def modifier_stock():
+    joueur = joueur_connecte()
+    if joueur == []:
+        return flask.redirect("/connexion")
+    if joueur[0][3] != 1:
+        return flask.redirect("/compte")
+    fond =joueur[0][2]/100
+
+    nom_article = flask.request.form["nom_article"]
+    nouveau_stock = flask.request.form["nouveau_stock"]
+    nouveau_stock = int(nouveau_stock)
+    
+    con = sqlite3.connect("grk.sqlite3")
+    cur= con.cursor()
+    cur.execute("""SELECT "id" FROM "articles" WHERE "nom"=?;""",(nom_article,))
+    article = cur.fetchall()
+    if article == []:
+        con.close()
+        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,achats=achats_joueur(joueur[0][4]),message_stock="Article introuvable", couleur="rouge")
+    else:
+        cur.execute("""UPDATE"articles" SET"stock"=? WHERE "id"= ?;""",(nouveau_stock,article[0][0]))
+        con.commit()
+        con.close()
+        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,achats=achats_joueur(joueur[0][4]),message_stock="Stock modifié", couleur="vert")
+        
 if __name__ == "__main__":
     app.run(debug=True)

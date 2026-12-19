@@ -6,9 +6,8 @@ h1{
     text-align: center;
 }
 
-.carte{
-    margin-bottom: 20px;
-    width: 50%;
-    margin-left: auto;
-    margin-right: auto;
+#grille_compte{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
 }
