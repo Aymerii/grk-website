@@ -241,5 +241,30 @@ def acheter():
     fond =joueur[0][2]/100
     return flask.render_template("boutique.html", liste_articles=articles, solde = fond, message_achat=message, categorie=None, couleur=couleur)
 
+@app.route("/ajouter_article",methods=["POST"])
+def ajouter_article():
+    joueur = joueur_connecte()
+    if joueur == []:
+        return flask.redirect("/connexion")
+    if joueur[0][3] != 1:
+        return flask.redirect("/compte")
+        
+    fond =joueur[0][2]/100
+    nom= flask.request.form["nom"]
+    categorie = flask.request.form["categorie"]
+    description = flask.request.form["description"]
+    prix = flask.request.form["prix"]
+    prix = round(float(prix)*100)
+    stock = flask.request.form["stock"]
+    stock = int(stock)
+    image = flask.request.form["image"]
+
+    con = sqlite3.connect("grk.sqlite3")
+    cur= con.cursor()
+    cur.execute("""INSERT INTO "articles"("nom","categorie","description","prix","stock","image") VALUES (?,?,?,?,?,?);""",(nom,categorie,description,prix,stock,image))
+    con.commit()
+    con.close()
+    return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,achats=achats_joueur(joueur[0][4]),message_article="Article ajouté", couleur="vert")
+
 if __name__ == "__main__":
     app.run(debug=True)
