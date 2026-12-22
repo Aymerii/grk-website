@@ -41,13 +41,7 @@
             <h1>Live Tchat</h1>
             <section class="carte">
                 <div id="les_messages">
-                    {% for message in messages %}
-                    <div class="message">
-                        <span class="heure">{{ message[0] }}</span>
-                        <p class="auteur">{{ message[1] }}:</p>
-                        <p>- {{ message[2] }}</p>
-                    </div>
-                    {% endfor%}
+                <!--Javascript se charge d'afficher les msg-->
                 </div>
                 <form method="post" action="/envoyer">
                     <label for="message">Ton message</label>
@@ -71,5 +65,6 @@
                 <p class="mentions">© 2026 Grk — projet étudiant, L2 informatique, Université Paris 8</p>
             </div>
         </footer>
+        <script src="/static/tchat.js"></script>
     </body>
 </html>

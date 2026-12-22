@@ -1,0 +1,7 @@
+{% for message in messages %}
+<div class="message">
+    <span class="heure">{{ message[0] }}</span>
+    <p class="auteur">{{ message[1] }}:</p>
+    <p>- {{ message[2] }}</p>
+</div>
+{% endfor%}

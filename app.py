@@ -59,7 +59,11 @@ def boutique():
 
 @app.route("/tchat")
 def tchat():
-    return flask.render_template("tchat.html",messages=liste_message())
+    return flask.render_template("tchat.html")
+
+@app.route("/messages")
+def messages():
+    return flask.render_template("messages.html",messages=liste_message())
 
 @app.route("/compte")
 def compte():
