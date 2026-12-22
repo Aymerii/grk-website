@@ -33,9 +33,3 @@ CREATE TABLE "messages" (
     "texte" TEXT NOT NULL,
     "heure" TEXT NOT NULL
 );
-
-INSERT INTO "articles"("nom","categorie","description","prix","stock","image")
-VALUES ('Christmas Gun','Skin','Pour cette fin d''année',399,5,'arme_provisoire.png'),
-    ('Gold Shotgun','Skin','Ce fusil à pompe vaut de l''or !',299,4,'arme_provisoire.png'),
-    ('T-Shirt Ratman','Goodies','T-shirt 100% coton taille S',1999,2,'arme_provisoire.png'),
-    ('Nightmare City','DLC','Zone bonus avec 4 niveaux',999,4,'arme_provisoire.png');

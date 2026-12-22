@@ -25,7 +25,7 @@ def achats_joueur(id_joueur):
 def liste_message():
     con= sqlite3.connect("grk.sqlite3")
     cur= con.cursor()
-    cur.execute("""SELECT "messages"."heure","utilisateurs"."pseudo","messages"."texte" FROM "messages","utilisateurs" WHERE "messages"."id_utilisateur"="utilisateurs"."id" ORDER BY "messages"."id";""")
+    cur.execute("""SELECT time("messages"."heure"),"utilisateurs"."pseudo","messages"."texte" FROM "messages","utilisateurs" WHERE "messages"."id_utilisateur"="utilisateurs"."id" ORDER BY "messages"."id";""")
     messages = cur.fetchall()
     con.close()
     return messages
@@ -59,6 +59,11 @@ def boutique():
 
 @app.route("/tchat")
 def tchat():
+    con= sqlite3.connect("grk.sqlite3")
+    cur= con.cursor()
+    cur.execute("""DELETE FROM "messages" WHERE date("heure")!=date('now','localtime');""")
+    con.commit()
+    con.close()
     return flask.render_template("tchat.html")
 
 @app.route("/messages")
@@ -315,7 +320,7 @@ def envoyer():
     texte = flask.request.form["message"]
     con = sqlite3.connect("grk.sqlite3")
     cur= con.cursor()
-    cur.execute("""INSERT INTO "messages"("id_utilisateur","texte","heure") VALUES (?,?,time('now','localtime'));""",(joueur[0][4],texte))
+    cur.execute("""INSERT INTO "messages"("id_utilisateur","texte","heure") VALUES (?,?,datetime('now','localtime'));""",(joueur[0][4],texte))
     con.commit()
     con.close()
     return flask.redirect("/tchat")

@@ -1,7 +1,16 @@
+let ancien = "";
+
 function charger_messages(){
     fetch("/messages")
         .then(res => res.text())
-        .then(text => document.getElementById("les_messages").innerHTML = text);
+        .then(text => {
+            if(text != ancien){
+                let cadre = document.getElementById("les_messages");
+                cadre.innerHTML = text;
+                cadre.scrollTop = cadre.scrollHeight;
+                ancien = text;
+            }
+        });
 }
 
 charger_messages();
