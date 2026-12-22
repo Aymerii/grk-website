@@ -2,6 +2,11 @@ main{
     margin-top: 100px;
 }
 
+.lien_oubli{
+    font-size: 14px;
+    text-decoration: underline;
+}
+
 #bloc_comptes{
     display: grid;
     grid-template-columns: 1fr 1fr;

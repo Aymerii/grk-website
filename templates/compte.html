@@ -122,6 +122,12 @@
                     <input type="number" id="nouveau_stock" name="nouveau_stock" min="0" required>
                     <button>Modifier</button>
                 </form>
+                <h2>Supprimer un article</h2>
+                <form method="post" action="/supprimer_article">
+                    <label for="nom_supprime">Nom de l'article</label>
+                    <input type="text" id="nom_supprime" name="nom_supprime" required>
+                    <button>Supprimer</button>
+                </form>
                 </section>
                 {% endif %}
             </div>

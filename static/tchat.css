@@ -22,6 +22,7 @@ main{
 
 .message p{
     margin: 3px;
+    overflow-wrap: anywhere;
 }
 
 .heure{

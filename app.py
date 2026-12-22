@@ -17,7 +17,7 @@ def joueur_connecte():
 def achats_joueur(id_joueur):
     con= sqlite3.connect("grk.sqlite3")
     cur= con.cursor()
-    cur.execute("""SELECT "achats"."date","articles"."nom","articles"."prix" FROM "achats","articles" WHERE "achats"."id_articles"="articles"."id" AND "achats"."id_utilisateur"=? ORDER BY "achats"."id" DESC;""",(id_joueur,))
+    cur.execute("""SELECT "date","nom","prix" FROM "achats" WHERE "id_utilisateur"=? ORDER BY "id" DESC;""",(id_joueur,))
     achats = cur.fetchall()
     con.close()
     return achats
@@ -230,7 +230,7 @@ def acheter():
     id_article = flask.request.form["id_article"]
     con= sqlite3.connect("grk.sqlite3")
     cur= con.cursor()
-    cur.execute("""SELECT "prix","stock" FROM "articles" WHERE "id"=?;""",(id_article,))
+    cur.execute("""SELECT "prix","stock","nom" FROM "articles" WHERE "id"=?;""",(id_article,))
     article = cur.fetchall()
     if article == []:
         con.close()
@@ -247,7 +247,7 @@ def acheter():
     else:
         cur.execute("""UPDATE"utilisateurs" SET"solde"="solde"-? WHERE "id"= ?;""",(prix,joueur[0][4]))
         cur.execute("""UPDATE"articles" SET"stock"="stock"-1 WHERE "id"= ?;""",(id_article,))
-        cur.execute("""INSERT INTO "achats"("id_utilisateur","id_articles","date") VALUES (?,?,datetime('now','localtime'));""",(joueur[0][4],id_article))
+        cur.execute("""INSERT INTO "achats"("id_utilisateur","id_articles","nom","prix","date") VALUES (?,?,?,?,datetime('now','localtime'));""",(joueur[0][4],id_article,article[0][2],prix))
         con.commit()
         message = "Achat effectué"
         couleur = "vert"
@@ -311,6 +311,29 @@ def modifier_stock():
         con.close()
         return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,achats=achats_joueur(joueur[0][4]),message_stock="Stock modifié", couleur="vert")
 
+@app.route("/supprimer_article",methods=["POST"])
+def supprimer_article():
+    joueur = joueur_connecte()
+    if joueur == []:
+        return flask.redirect("/connexion")
+    if joueur[0][3] != 1:
+        return flask.redirect("/compte")
+    fond =joueur[0][2]/100
+
+    nom_supprime = flask.request.form["nom_supprime"]
+    
+    con = sqlite3.connect("grk.sqlite3")
+    cur= con.cursor()
+    cur.execute("""SELECT "id" FROM "articles" WHERE "nom"=?;""",(nom_supprime,))
+    article = cur.fetchall()
+    if article == []:
+        con.close()
+        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,achats=achats_joueur(joueur[0][4]),message_stock="Article introuvable", couleur="rouge")
+    else:
+        cur.execute("""DELETE FROM "articles" WHERE "id"= ?;""",(article[0][0],))
+        con.commit()
+        con.close()
+        return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,achats=achats_joueur(joueur[0][4]),message_stock="Article supprimé", couleur="vert")
 
 @app.route("/envoyer", methods=["POST"])
 def envoyer():

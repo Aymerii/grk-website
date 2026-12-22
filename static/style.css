@@ -184,7 +184,7 @@ form{
     gap: 8px;
 }
 
-input,textarea{
+input,textarea,select{
     font: inherit;
     background-color: #0d0d0d;
     color: white;
@@ -193,7 +193,7 @@ input,textarea{
     padding: 8px;
 }
 
-input:focus,textarea:focus{
+input:focus,textarea:focus,select:focus{
     border: 2px solid purple;
     outline: none;
 }

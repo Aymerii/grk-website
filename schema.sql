@@ -24,6 +24,8 @@ CREATE TABLE "achats" (
     "id" INTEGER PRIMARY KEY AUTOINCREMENT,
     "id_utilisateur" INTEGER NOT NULL,
     "id_articles" INTEGER NOT NULL,
+    "nom" TEXT NOT NULL,
+    "prix" INTEGER NOT NULL,
     "date" TEXT NOT NULL
 );
 
