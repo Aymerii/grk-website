@@ -22,6 +22,15 @@ def achats_joueur(id_joueur):
     con.close()
     return achats
 
+def liste_message():
+    con= sqlite3.connect("grk.sqlite3")
+    cur= con.cursor()
+    cur.execute("""SELECT "messages"."heure","utilisateurs"."pseudo","messages"."texte" FROM "messages","utilisateurs" WHERE "messages"."id_utilisateur"="utilisateurs"."id" ORDER BY "messages"."id";""")
+    messages = cur.fetchall()
+    con.close()
+    return messages
+
+    
 @app.route("/")
 def accueil():
     return flask.render_template("index.html")
@@ -50,7 +59,7 @@ def boutique():
 
 @app.route("/tchat")
 def tchat():
-    return flask.render_template("tchat.html")
+    return flask.render_template("tchat.html",messages=liste_message())
 
 @app.route("/compte")
 def compte():
@@ -292,6 +301,20 @@ def modifier_stock():
         con.commit()
         con.close()
         return flask.render_template("compte.html", pseudo= joueur[0][0], email= joueur[0][1], solde = fond,admin=joueur[0][3] ,achats=achats_joueur(joueur[0][4]),message_stock="Stock modifié", couleur="vert")
-        
+
+
+@app.route("/envoyer", methods=["POST"])
+def envoyer():
+    joueur = joueur_connecte()
+    if joueur == []:
+        return flask.redirect("/connexion")
+    texte = flask.request.form["message"]
+    con = sqlite3.connect("grk.sqlite3")
+    cur= con.cursor()
+    cur.execute("""INSERT INTO "messages"("id_utilisateur","texte","heure") VALUES (?,?,time('now','localtime'));""",(joueur[0][4],texte))
+    con.commit()
+    con.close()
+    return flask.redirect("/tchat")
+
 if __name__ == "__main__":
     app.run(debug=True)

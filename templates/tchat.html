@@ -41,23 +41,15 @@
             <h1>Live Tchat</h1>
             <section class="carte">
                 <div id="les_messages">
+                    {% for message in messages %}
                     <div class="message">
-                        <span class="heure">18:42</span>
-                        <p class = "auteur">Aymeri:</p>
-                        <p>- Quelqu'un a passé le niveau 3 ?</p>
+                        <span class="heure">{{ message[0] }}</span>
+                        <p class="auteur">{{ message[1] }}:</p>
+                        <p>- {{ message[2] }}</p>
                     </div>
-                    <div class="message">
-                        <span class="heure">18:43</span>
-                        <p class = "auteur">Joueur 2:</p>
-                        <p>- Oui, le Ratman au fond est un enfer</p>
-                    </div>
-                    <div class="message">
-                        <span class="heure">18:45</span>
-                        <p class = "auteur">Joueur 3:</p>
-                        <p>- AHah bon courage !</p>
-                    </div>
+                    {% endfor%}
                 </div>
-                <form method="post">
+                <form method="post" action="/envoyer">
                     <label for="message">Ton message</label>
                     <textarea id="message" name="message" required></textarea>
                     <button>Envoyer</button>
