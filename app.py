@@ -132,7 +132,7 @@ def inscription():
         cur.execute("""INSERT INTO "utilisateurs"("pseudo","email","mot_de_passe","question","reponse") VALUES (?,?,?,?,?);""",(pseudo,email,mdp,question,reponse))
         con.commit()
         con.close()
-        return flask.render_template("connexion.html", message_inscription="Compte crée, tu peux maintenant te connecter", couleur="vert")
+        return flask.render_template("connexion.html", message_inscription="Compte créé, tu peux maintenant te connecter", couleur="vert")
 
 @app.route("/deconnexion", methods=["GET"])
 def deconnexion():
@@ -153,14 +153,13 @@ def mot_de_passe():
         return flask.redirect("/connexion")
     fond =joueur[0][2]/100
 
-    code = flask.request.cookies.get("session")
     ancien = flask.request.form["ancien_mdp"]
     ancien = hashlib.sha256(ancien.encode()).hexdigest()
     nouveau = flask.request.form["nouveau_mdp"]
     nouveau = hashlib.sha256(nouveau.encode()).hexdigest()
     con = sqlite3.connect("grk.sqlite3")
     cur= con.cursor()
-    cur.execute("""SELECT "id" FROM "utilisateurs" WHERE "cookie"=? AND "mot_de_passe"=?;""",(code,ancien))
+    cur.execute("""SELECT "id" FROM "utilisateurs" WHERE "id"=? AND "mot_de_passe"=?;""",(joueur[0][4],ancien))
     compte = cur.fetchall()
     if compte == []:
         con.close()

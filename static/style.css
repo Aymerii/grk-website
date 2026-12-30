@@ -1,6 +1,4 @@
 /* CSS COMMUN A TOUTES LES PAGES : base, nav, footer, classes reutilisables*/
-/* Il y a certainement des abus inutiles de '>' ceux ci evite les probleme si ajout de sous enfant ou de balise de même nom
-une simplification sera faite en fin de projet */
 html{
     background-color: black;
     color: white;
@@ -221,9 +219,4 @@ button{
     color: white;
     padding: 8px 12px;
     border-radius: 8px;
-}
-
-.stock_epuise{
-    font-size: 13px;
-    color: #e06666;
 }

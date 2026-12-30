@@ -16,7 +16,6 @@ main{
     border: solid 2px purple;
     padding: 5px 15px;
     border-radius: 20px;
-    cursor: pointer;
 }
 
 #onglets .actif{
@@ -70,6 +69,10 @@ main{
     gap: 6px;
 }
 
+.article button{
+    width: 100%;
+}
+
 .categorie{
     font-size: 12px;
     text-transform: uppercase;
@@ -98,14 +101,7 @@ main{
     color: #9be39b;
 }
 
-.article button{
-    margin-top: 10px;
-    width: 100%;
-    background-color: purple;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font: inherit;
-    padding: 10px;
+.stock_epuise{
+    font-size: 13px;
+    color: #e06666;
 }
