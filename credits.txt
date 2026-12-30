@@ -1,0 +1,20 @@
+CREDITS - site Grk
+
+ACCUEIL
+- icone github : https://brand.github.com/foundations/logo
+
+BOUTIQUE
+- shotgun : Freedoom (BSD) https://github.com/freedoom/freedoom/blob/master/sprites/sgn2a0.png
+- mitraillette : Freedoom (BSD) https://github.com/freedoom/freedoom/blob/master/sprites/mguna0.png
+- baril : Freedoom (BSD) https://github.com/freedoom/freedoom/blob/master/sprites/bar1a0.png
+- sac : Freedoom (BSD) https://github.com/freedoom/freedoom/blob/master/sprites/bpaka0.png
+- t-shirt : plaggy (CC0) https://opengameart.org/content/t-shirt-and-hanger
+- ratman sur le t-shirt : Nmn (CC0) https://opengameart.org/node/117485
+- donjon : cheerful sprite (CC0) https://opengameart.org/node/188013
+
+BESTIAIRE
+- ratman : Nmn (CC0) https://opengameart.org/node/117485
+- hindring : Nmn (CC0) https://opengameart.org/content/monster-mutant-for-fps-game
+- outleader : Nmn (CC0) https://opengameart.org/content/monster-mutant-leader-for-fps-game
+- ennemi mystere : Nmn (CC0) https://opengameart.org/content/monster-for-3d-fps-based-on-sprites-harkubus
+- police du ? : Press Start 2P (OFL) https://fonts.google.com/specimen/Press+Start+2P
